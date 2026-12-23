@@ -1,0 +1,2 @@
+// generated from rules/sigma/win_silverfox_edge_update_task.yml by scripts/convert_sigma.py
+any where registry.path:"*\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MicrosoftEdgeUpdateTask*" and (not (registry.path like~ ("*MicrosoftEdgeUpdateTaskMachineCore*", "*MicrosoftEdgeUpdateTaskMachineUA*")))
