@@ -1,0 +1,2 @@
+// generated from rules/sigma/win_silverfox_task1_defender_exclusion.yml by scripts/convert_sigma.py
+any where (process.executable like~ ("*\\schtasks.exe", "*\\cmd.exe")) and (process.command_line like~ ("*\"Task1\"*", "* Task1 *")) and (process.command_line like~ ("*Exclusions\\Paths*", "*DisableRealtimeMonitoring*"))
