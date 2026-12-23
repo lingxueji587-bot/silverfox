@@ -1,0 +1,2 @@
+// generated from rules/sigma/win_silverfox_tclservice_driver.yml by scripts/convert_sigma.py
+any where registry.path:"*\\System\\CurrentControlSet\\Services\\*" and (registry.data.strings like~ ("*.jpg", "*.b64", "*.dat")) and (registry.data.strings like~ ("*\\Temp\\*", "*\\ProgramData\\*", "*\\Users\\*"))
