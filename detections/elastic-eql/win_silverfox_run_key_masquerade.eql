@@ -1,0 +1,2 @@
+// generated from rules/sigma/win_silverfox_run_key_masquerade.yml by scripts/convert_sigma.py
+any where registry.path:"*\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\*" and (registry.path like~ ("*\\Alibaba SecurityHealth", "*\\Alibaba SecurityHealtha", "*\\Tencent SecurityHealth", "*\\Tencent SecurityHealtha"))
