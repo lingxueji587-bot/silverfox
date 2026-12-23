@@ -1,0 +1,2 @@
+` generated from rules/sigma/win_silverfox_temp_driver_image.yml by scripts/convert_sigma.py
+ImageLoaded="*.jpg" (ImageLoaded IN ("*\\Temp\\*", "*\\Users\\Public\\*", "*\\ProgramData\\*"))
