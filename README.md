@@ -1,5 +1,7 @@
 # SilverFox / ValleyRAT loader-chain detection & analysis kit
 
+[![ci](https://github.com/lingxueji587-bot/silverfox/actions/workflows/ci.yml/badge.svg)](https://github.com/lingxueji587-bot/silverfox/actions/workflows/ci.yml)
+
 Detection rules, an artifact decoder, IOC/STIX data and a technical write-up for
 the SilverFox (ValleyRAT, "银狐") loader chain.
 
@@ -18,6 +20,11 @@ the SilverFox (ValleyRAT, "银狐") loader chain.
 | [`rules/suricata/silverfox.rules`](rules/suricata/silverfox.rules) | OSS bucket DNS, UA `OneDrive` `/tad` `/gp.dat` `/f.dat` fetches, C2 `8.218.106.149:7000`, plus low-confidence recon domains |
 | [`iocs/silverfox_ioc_list.md`](iocs/silverfox_ioc_list.md) | Hash / path / registry / task / device / network / constant IOC list (sanitized) |
 | [`iocs/stix/silverfox.stix.json`](iocs/stix/silverfox.stix.json) | STIX 2.1 bundle (84 objects: identity, malware, indicators, ATT&CK patterns, relationships) |
+| [`detections/splunk/`](detections/splunk) | 6 Sigma-derived Splunk SPL queries (`splunk_windows` pipeline) |
+| [`detections/defender-xdr/`](detections/defender-xdr) | 6 Sigma-derived Defender XDR KQL queries (`microsoft_xdr` pipeline) |
+| [`detections/elastic-eql/`](detections/elastic-eql) | 6 Sigma-derived Elastic EQL queries (`ecs_windows` pipeline) |
+| [`scripts/`](scripts) | `convert_sigma.py` (generate platform queries), `validate_rules.py` (rule / STIX gate), `build_release.py` (deterministic zip + manifest) |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI: validate rules + unit tests + build artifact; re-check Sigma conversions |
 
 ## Quick start
 
@@ -79,6 +86,27 @@ Key SHA-256 values (full list in the IOC document):
   `drops` shellcode → `SilverFox_Shellcode_JDBC`.
   `image.png` and the raw RC4 tail intentionally do not match (encoded).
 - All six Sigma YAML files parse and all 12 YARA rules compile.
+
+## Detection as code
+
+Sigma rules are the source of truth for the platform queries. Regenerate and
+verify them after editing `rules/sigma/`:
+
+```bash
+# requires: pip install pyyaml "sigma-cli==4.2.0" "pySigma>=2.4,<3" \
+#   "pySigma-backend-splunk==3.3.0" "pySigma-backend-elasticsearch==2.3.0" \
+#   "pySigma-backend-kusto==1.0.1"
+python scripts/convert_sigma.py            # write detections/
+python scripts/convert_sigma.py --check    # CI mode, fails if stale
+python scripts/validate_rules.py           # YARA/Sigma/Suricata/STIX gate
+python scripts/build_release.py --out dist # deterministic zip + manifest.json
+```
+
+`validate_rules.py` compiles all YARA rules (via `yara-python`), parses the
+Sigma YAML files and checks required metadata + ATT&CK tags, sanity-checks the
+Suricata rules (unique `sid`, balanced parentheses) and validates the STIX
+bundle (unique ids, indicator patterns). CI runs this gate, the extractor unit
+tests, the release build and the Sigma conversion check on every push and PR.
 
 ## Scope and caution
 
