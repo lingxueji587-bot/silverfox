@@ -1,0 +1,3 @@
+// generated from rules/sigma/win_silverfox_tclservice_driver.yml by scripts/convert_sigma.py
+DeviceRegistryEvents
+| where RegistryKey contains "\\System\\CurrentControlSet\\Services\\" and (RegistryValueData endswith ".jpg" or RegistryValueData endswith ".b64" or RegistryValueData endswith ".dat") and (RegistryValueData contains "\\Temp\\" or RegistryValueData contains "\\ProgramData\\" or RegistryValueData contains "\\Users\\")
