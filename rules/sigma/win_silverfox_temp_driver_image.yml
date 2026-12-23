@@ -1,0 +1,33 @@
+title: SilverFox - Kernel Driver Image Loaded from Path Ending in .jpg
+id: 7c6f3a10-2f8b-4e5e-9a0b-3d92a5e1b003
+status: experimental
+description: >
+  Detects a kernel driver image load whose path ends in .jpg while located in
+  a user-writable temp directory (Sysmon EventID 6, field ImageLoaded).
+  SilverFox's image.dll drops the signed TrueSight BYOVD driver as
+  C:\Windows\Temp\ranchserv.jpg and registers it as TCLService.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+  - https://github.com/lingxueji587-bot/silverfox/blob/main/docs/byovd-truesight.md
+author: SilverFox analysis project
+date: 2026-12-22
+license: Apache-2.0
+tags:
+  - attack.defense-evasion
+  - attack.t1215
+  - attack.t1068
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection_path:
+    ImageLoaded|endswith: '.jpg'
+  selection_dir:
+    ImageLoaded|contains:
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  condition: selection_path and selection_dir
+falsepositives:
+  - Very unlikely - drivers are normally .sys inside System32\drivers
+level: high
