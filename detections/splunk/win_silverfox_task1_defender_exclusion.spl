@@ -1,0 +1,2 @@
+` generated from rules/sigma/win_silverfox_task1_defender_exclusion.yml by scripts/convert_sigma.py
+(Image IN ("*\\schtasks.exe", "*\\cmd.exe")) (CommandLine IN ("*\"Task1\"*", "* Task1 *")) (CommandLine IN ("*Exclusions\\Paths*", "*DisableRealtimeMonitoring*"))
