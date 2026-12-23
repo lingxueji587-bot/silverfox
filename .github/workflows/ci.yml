@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml yara-python
+      - name: Validate rules and STIX bundle
+        run: python scripts/validate_rules.py
+      - name: Run extractor unit tests
+        run: python -m unittest discover -s extractor/tests -v
+      - name: Build release bundle
+        run: python scripts/build_release.py --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silverfox-detections
+          path: dist/
+
+  sigma-convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sigma-cli and backends
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml "sigma-cli==4.2.0" "pySigma>=2.4,<3" \
+            "pySigma-backend-splunk==3.3.0" \
+            "pySigma-backend-elasticsearch==2.3.0" \
+            "pySigma-backend-kusto==1.0.1"
+      - name: Check generated platform queries are up to date
+        run: python scripts/convert_sigma.py --check
