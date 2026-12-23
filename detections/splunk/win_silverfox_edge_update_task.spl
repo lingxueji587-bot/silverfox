@@ -1,0 +1,2 @@
+` generated from rules/sigma/win_silverfox_edge_update_task.yml by scripts/convert_sigma.py
+TargetObject="*\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MicrosoftEdgeUpdateTask*" NOT (TargetObject IN ("*MicrosoftEdgeUpdateTaskMachineCore*", "*MicrosoftEdgeUpdateTaskMachineUA*"))
