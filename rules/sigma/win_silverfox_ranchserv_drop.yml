@@ -1,0 +1,31 @@
+title: SilverFox - Driver Payload Dropped to Windows Temp as ranchserv.jpg
+id: 7c6f3a10-2f8b-4e5e-9a0b-3d92a5e1b005
+status: experimental
+description: >
+  Detects creation of ranchserv.jpg (the TrueSight BYOVD driver served as a
+  .jpg) under a user-writable temp directory. image.dll also creates
+  C:\Windows\Temp\ranchserv.b64 as an intermediate.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+author: SilverFox analysis project
+date: 2026-12-22
+license: Apache-2.0
+tags:
+  - attack.defense-evasion
+  - attack.t1027.010
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_name:
+    TargetFilename|endswith:
+      - '\ranchserv.jpg'
+      - '\ranchserv.b64'
+  selection_dir:
+    TargetFilename|contains:
+      - '\Windows\Temp\'
+      - '\Temp\'
+  condition: selection_name and selection_dir
+falsepositives:
+  - Unlikely
+level: high
