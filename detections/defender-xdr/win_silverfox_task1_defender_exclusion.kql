@@ -1,0 +1,3 @@
+// generated from rules/sigma/win_silverfox_task1_defender_exclusion.yml by scripts/convert_sigma.py
+DeviceProcessEvents
+| where (FolderPath endswith "\\schtasks.exe" or FolderPath endswith "\\cmd.exe") and (ProcessCommandLine contains "\"Task1\"" or ProcessCommandLine contains " Task1 ") and (ProcessCommandLine contains "Exclusions\\Paths" or ProcessCommandLine contains "DisableRealtimeMonitoring")
