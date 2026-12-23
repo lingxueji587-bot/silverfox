@@ -1,0 +1,30 @@
+title: SilverFox - Scheduled Task Named MicrosoftEdgeUpdateTask via ITaskService
+id: 7c6f3a10-2f8b-4e5e-9a0b-3d92a5e1b004
+status: experimental
+description: >
+  Detects a scheduled task named MicrosoftEdgeUpdateTask<random> created under
+  TaskCache\Tree, matching how SilverFox's image.dll registers a second
+  persistence entry through ITaskService (task name prefix MicrosoftEdgeUpdateTask
+  plus a "Trigger1" trigger).
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+author: SilverFox analysis project
+date: 2026-12-22
+license: Apache-2.0
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\MicrosoftEdgeUpdateTask'
+  filter_legit:
+    TargetObject|contains:
+      - 'MicrosoftEdgeUpdateTaskMachineCore'
+      - 'MicrosoftEdgeUpdateTaskMachineUA'
+  condition: selection and not filter_legit
+falsepositives:
+  - Legitimate Edge updater tasks MicrosoftEdgeUpdateTaskMachineCore / MicrosoftEdgeUpdateTaskMachineUA (filtered)
+level: medium
