@@ -1,0 +1,2 @@
+` generated from rules/sigma/win_silverfox_ranchserv_drop.yml by scripts/convert_sigma.py
+(TargetFilename IN ("*\\ranchserv.jpg", "*\\ranchserv.b64")) (TargetFilename IN ("*\\Windows\\Temp\\*", "*\\Temp\\*"))
