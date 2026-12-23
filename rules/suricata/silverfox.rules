@@ -1,0 +1,27 @@
+# SilverFox / ValleyRAT network detections (v0.1, 2026-12-22)
+# Author: SilverFox analysis project  |  License: Apache-2.0
+# Reference: https://github.com/lingxueji587-bot/silverfox
+# Note: sid 2026122201-2026122206 cover confirmed loader/OSS and C2 infra;
+#       sid 2026122211-2026122214 cover recon-derived distribution domains that
+#       are unconfirmed - treat them as hunting rules with low confidence.
+
+# ---- OSS config slot: bucket hostnames (DNS) --------------------------------
+alert dns $HOME_NET any -> any any (msg:"SilverFox ValleyRAT - DNS query for OSS config bucket 2027mz.oss-cn-hangzhou.aliyuncs.com"; dns.query; content:"2027mz.oss-cn-hangzhou.aliyuncs.com"; nocase; fast_pattern; classtype:command-and-control; sid:2026122201; rev:1; metadata:family SilverFox, attack.t1071.001, confidence high;)
+alert dns $HOME_NET any -> any any (msg:"SilverFox ValleyRAT - DNS query for OSS config bucket xi12gd.oss-cn-beijing.aliyuncs.com"; dns.query; content:"xi12gd.oss-cn-beijing.aliyuncs.com"; nocase; fast_pattern; classtype:command-and-control; sid:2026122202; rev:1; metadata:family SilverFox, attack.t1071.001, confidence high;)
+
+# ---- Loader HTTP fetches from the 2027mz bucket (UA OneDrive) ---------------
+alert http $HOME_NET any -> any any (msg:"SilverFox loader - fetch /tad config from 2027mz OSS bucket (OneDrive UA)"; flow:established,to_server; http.host; content:"2027mz.oss-cn-hangzhou.aliyuncs.com"; nocase; http.uri; content:"/tad"; http.user_agent; content:"OneDrive"; nocase; classtype:command-and-control; sid:2026122203; rev:1; metadata:family SilverFox, attack.t1105, confidence high;)
+alert http $HOME_NET any -> any any (msg:"SilverFox loader - fetch /gp.dat slot from 2027mz OSS bucket (OneDrive UA)"; flow:established,to_server; http.host; content:"2027mz.oss-cn-hangzhou.aliyuncs.com"; nocase; http.uri; content:"/gp.dat"; http.user_agent; content:"OneDrive"; nocase; classtype:command-and-control; sid:2026122204; rev:1; metadata:family SilverFox, attack.t1105, confidence high;)
+alert http $HOME_NET any -> any any (msg:"SilverFox loader - fetch /f.dat slot from 2027mz OSS bucket (OneDrive UA)"; flow:established,to_server; http.host; content:"2027mz.oss-cn-hangzhou.aliyuncs.com"; nocase; http.uri; content:"/f.dat"; http.user_agent; content:"OneDrive"; nocase; classtype:command-and-control; sid:2026122205; rev:1; metadata:family SilverFox, attack.t1105, confidence high;)
+
+# ---- Final RAT C2 ------------------------------------------------------------
+alert tcp $HOME_NET any -> 8.218.106.149 7000 (msg:"SilverFox ValleyRAT - outbound C2 connection to 8.218.106.149:7000"; flow:established,to_server; classtype:command-and-control; sid:2026122206; rev:1; metadata:family SilverFox, attack.t1071.001, confidence high;)
+
+# ---- Recon-derived distribution / staging domains (UNCONFIRMED) ------------
+alert dns $HOME_NET any -> any any (msg:"SilverFox hunting - DNS query for signu.eu.cc (unconfirmed distribution domain)"; dns.query; content:"signu.eu.cc"; nocase; fast_pattern; classtype:command-and-control; sid:2026122211; rev:1; metadata:family SilverFox, confidence low, unconfirmed;)
+alert dns $HOME_NET any -> any any (msg:"SilverFox hunting - DNS query for static.soilk.eu.cc (unconfirmed distribution domain)"; dns.query; content:"static.soilk.eu.cc"; nocase; fast_pattern; classtype:command-and-control; sid:2026122212; rev:1; metadata:family SilverFox, confidence low, unconfirmed;)
+alert dns $HOME_NET any -> any any (msg:"SilverFox hunting - DNS query for ttianyancha.net (unconfirmed distribution domain)"; dns.query; content:"ttianyancha.net"; nocase; fast_pattern; classtype:command-and-control; sid:2026122213; rev:1; metadata:family SilverFox, confidence low, unconfirmed;)
+alert dns $HOME_NET any -> any any (msg:"SilverFox hunting - DNS query for obsidianso.com (unconfirmed distribution domain)"; dns.query; content:"obsidianso.com"; nocase; fast_pattern; classtype:command-and-control; sid:2026122214; rev:1; metadata:family SilverFox, confidence low, unconfirmed;)
+
+# ---- TLS SNI (confirmation of distribution host) ---------------------------
+alert tls $HOME_NET any -> any any (msg:"SilverFox hunting - TLS SNI signu.eu.cc"; flow:established,to_server; tls.sni; content:"signu.eu.cc"; nocase; classtype:command-and-control; sid:2026122215; rev:1; metadata:family SilverFox, confidence low, unconfirmed;)
