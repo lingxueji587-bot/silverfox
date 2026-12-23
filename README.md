@@ -93,9 +93,10 @@ Sigma rules are the source of truth for the platform queries. Regenerate and
 verify them after editing `rules/sigma/`:
 
 ```bash
-# requires: pip install pyyaml "sigma-cli==4.2.0" "pySigma>=2.4,<3" \
-#   "pySigma-backend-splunk==3.3.0" "pySigma-backend-elasticsearch==2.3.0" \
-#   "pySigma-backend-kusto==1.0.1"
+# requires:
+#   pip install pyyaml "sigma-cli==4.2.0" "pySigma>=2.4,<3" \
+#     "pySigma-backend-splunk==3.3.0" "pySigma-backend-elasticsearch==2.3.0"
+#   pip install --no-deps "pySigma-backend-kusto==1.0.1" certifi
 python scripts/convert_sigma.py            # write detections/
 python scripts/convert_sigma.py --check    # CI mode, fails if stale
 python scripts/validate_rules.py           # YARA/Sigma/Suricata/STIX gate
