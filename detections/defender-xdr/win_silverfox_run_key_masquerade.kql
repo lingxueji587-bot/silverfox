@@ -1,0 +1,3 @@
+// generated from rules/sigma/win_silverfox_run_key_masquerade.yml by scripts/convert_sigma.py
+DeviceRegistryEvents
+| where RegistryKey contains "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\" and (RegistryKey endswith "\\Alibaba SecurityHealth" or RegistryKey endswith "\\Alibaba SecurityHealtha" or RegistryKey endswith "\\Tencent SecurityHealth" or RegistryKey endswith "\\Tencent SecurityHealtha")
