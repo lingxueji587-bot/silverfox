@@ -1,0 +1,2 @@
+// generated from rules/sigma/win_silverfox_ranchserv_drop.yml by scripts/convert_sigma.py
+any where (file.path like~ ("*\\ranchserv.jpg", "*\\ranchserv.b64")) and (file.path like~ ("*\\Windows\\Temp\\*", "*\\Temp\\*"))
