@@ -1,0 +1,2 @@
+` generated from rules/sigma/win_silverfox_tclservice_driver.yml by scripts/convert_sigma.py
+TargetObject="*\\System\\CurrentControlSet\\Services\\*" (Details IN ("*.jpg", "*.b64", "*.dat")) (Details IN ("*\\Temp\\*", "*\\ProgramData\\*", "*\\Users\\*"))
