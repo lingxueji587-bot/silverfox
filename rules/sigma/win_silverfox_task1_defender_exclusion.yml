@@ -1,0 +1,36 @@
+title: SilverFox - Defender Exclusion Added via SYSTEM Scheduled Task (Task1)
+id: 7c6f3a10-2f8b-4e5e-9a0b-3d92a5e1b001
+status: experimental
+description: >
+  Detects creation of the one-shot SYSTEM scheduled task "Task1" whose action
+  adds a Windows Defender exclusion path. Used by the SilverFox image.dll
+  loader (T1562.001). The exact command-line string is stored in the module.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+author: SilverFox analysis project
+date: 2026-12-22
+license: Apache-2.0
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\schtasks.exe'
+      - '\cmd.exe'
+  selection_task:
+    CommandLine|contains:
+      - '"Task1"'
+      - ' Task1 '
+  selection_excl:
+    CommandLine|contains:
+      - 'Exclusions\Paths'
+      - 'DisableRealtimeMonitoring'
+  condition: selection_img and selection_task and selection_excl
+falsepositives:
+  - Legitimate administrator scripts that add Defender exclusions through schtasks
+level: high
