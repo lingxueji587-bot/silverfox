@@ -1,0 +1,34 @@
+title: SilverFox - Run Key Value Masquerading as SecurityHealth / Alibaba
+id: 7c6f3a10-2f8b-4e5e-9a0b-3d92a5e1b002
+status: experimental
+description: >
+  Detects a Run-key value whose name imitates security software
+  ("Alibaba SecurityHealth" / "Tencent SecurityHealth"). SilverFox's
+  image.dll writes Run values named Alibaba SecurityHealth* and
+  Tencent SecurityHealth containing a copied image.dll under the
+  Microsoft / Program Files paths.
+references:
+  - https://github.com/lingxueji587-bot/silverfox
+author: SilverFox analysis project
+date: 2026-12-22
+license: Apache-2.0
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.t1036.005
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Run\'
+  selection_name:
+    TargetObject|endswith:
+      - '\Alibaba SecurityHealth'
+      - '\Alibaba SecurityHealtha'
+      - '\Tencent SecurityHealth'
+      - '\Tencent SecurityHealtha'
+  condition: selection_key and selection_name
+falsepositives:
+  - Genuine security vendor Run entries (unlikely to use these exact names)
+level: high
