@@ -1,0 +1,1256 @@
+{
+  "type": "bundle",
+  "id": "bundle--1af14d83-193f-485e-84ba-ce393a3d6e0b",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "name": "SilverFox Analysis Project",
+      "identity_class": "organization",
+      "description": "Independent analysis of the SilverFox / ValleyRAT loader chain."
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "SilverFox / ValleyRAT Loader Chain",
+      "description": "Multi-stage loader chain: host exe (PhilipsSpeechDriverConfiguration, dpr8q2.exe) sideloads XPSPLOG.dll; later stage image.dll is hidden in the tail of image.png (u32 offset + rolling XOR) and performs BYOVD via the signed TrueSight.sys driver, a Defender-exclusion schtasks Task1, a MicrosoftEdgeUpdateTask* scheduled task and Run-key persistence; the final RAT (rundll32.dat!Edge) talks to 8.218.106.149:7000 with a byte-wise ((b XOR 0xFC) + 0x31) & 0xFF frame encoding.",
+      "malware_types": [
+        "loader",
+        "trojan",
+        "remote-access-trojan"
+      ],
+      "is_family": false,
+      "aliases": [
+        "ValleyRAT",
+        "SilverFox"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--11af7f81-814d-476b-9d8b-c555f16af75d",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Host loader exe dpr8q2.exe SHA-256",
+      "description": "PhilipsSpeechDriverConfiguration host exe, sideloads XPSPLOG.dll",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '6D6BA2BC9AD414837826F7278BC3E0116F1AEDA02D0C2284ED65819F5D9180A8']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fb1f696a-a135-4414-bf1a-260a46ce71e5",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--11af7f81-814d-476b-9d8b-c555f16af75d",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1006bda3-a54a-4ff7-abba-4070d47c4412",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "XPSPLOG.dll SHA-256",
+      "description": "Sideloaded DLL exporting XPSPLOG_1..8",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'AFBAA946F34DA2A41218D288461EEA42CB8991F3172B2A3811981061EBF3EF2D']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5105432b-ddc9-48d7-aec2-22644dc30f86",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1006bda3-a54a-4ff7-abba-4070d47c4412",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--860ee891-de6e-4a65-b5ee-9204d6f8926a",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "image.png SHA-256",
+      "description": "Carrier file hiding image.dll in its tail",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8359C28362F9B1361F0768D930508845D0B13615B8246A145FDCD4C6229CB95B']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--81423918-a564-497e-bad2-15e0878cd1e4",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--860ee891-de6e-4a65-b5ee-9204d6f8926a",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4040ce1f-26d3-4cc1-a59a-e36cf6cb5c06",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "image.dll SHA-256",
+      "description": "Decoded stage loader; exports PhilipsCoInitialize",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '310A1B9D63AEF275C93B3387A2652EE2261DC1A8E4A8B4537DBE03DBAE79B955']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e5b094d7-1652-4fa2-b3ab-0d33fd337807",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4040ce1f-26d3-4cc1-a59a-e36cf6cb5c06",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3b85f170-ddce-426c-83e0-824dd4e02ce1",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "rundll32.dat!Edge final RAT SHA-256",
+      "description": "Final ValleyRAT module, export Edge",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '4F67662AE285337B17E537147E4783A6F307B25D61B362E7908B2595C4188F2A']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0e6d03d0-c37b-4957-af7c-277cd4dbebf8",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3b85f170-ddce-426c-83e0-824dd4e02ce1",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0afa3ba0-086a-41f2-b3e5-a1bfc800f090",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "drops.jpg tail x64 shellcode SHA-256",
+      "description": "Shellcode embedded in drops.jpg tail",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8A39F8CD0918FB04EBF9E78053DFFB5E15E73F3E48FB1C824A0A13581AC75041']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b109468f-cc0c-4c5e-a070-1c75d4b0a899",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0afa3ba0-086a-41f2-b3e5-a1bfc800f090",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e8ef7ec1-d1a4-4b8b-b024-35d50aa2a5d3",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Host tail RC4 payload SHA-256",
+      "description": "Stage-2 loader decrypted from dpr8q2.exe tail (RC4 key NYGpuKKiU7?[0kt)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '8D0379B49E1BEF29FCE65CF3313739EA818DBD90FA3F87775DD20C3CED6A7370']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7494aa35-be44-4fad-9d07-e74674fb216e",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e8ef7ec1-d1a4-4b8b-b024-35d50aa2a5d3",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--567f2f1f-be02-4107-802b-2e6cb03410f4",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "f.dat config ciphertext SHA-256",
+      "description": "Encrypted configuration file",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '45F102081E6671AC26678BB112AC0FBB29801E8FB0AC624915D355B0211E9654']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7e93434c-7a7f-4715-a13c-d8eb36ea0e87",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--567f2f1f-be02-4107-802b-2e6cb03410f4",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--816198d2-1c98-467e-b398-04d32af7c5cd",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "f.dat decoded config SHA-256",
+      "description": "Decoded via chained DWORD XOR",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '9C90B94E087ADC1EA481591144E122518A3815AC4EB4D74F45BE5F7F06DE7898']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1ae5c638-c522-4718-a09c-efd3409cd63a",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--816198d2-1c98-467e-b398-04d32af7c5cd",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d9c0aef4-6800-4d1a-9303-84452005447d",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "TrueSight.sys (BYOVD driver) SHA-256",
+      "description": "Legitimate Adlice RogueKiller driver abused via BYOVD; do not block by hash alone",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '1db3ff6e4c3a22a8c34c05328de28e076564166d06fc8cb8ba00d2276c414f3a']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--125d3d70-6245-42e9-8574-4d91e143fdb4",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d9c0aef4-6800-4d1a-9303-84452005447d",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0da8bc62-2129-4bba-ac20-563f0cc6c5f4",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "XPSPLOG.dll name",
+      "description": "Sideloaded DLL filename",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'XPSPLOG.dll']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1c0a8234-37e8-496b-adbd-a28d1e2c6886",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0da8bc62-2129-4bba-ac20-563f0cc6c5f4",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--797414c7-9e20-424a-892b-e62073e9a5b4",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "image.dll path name",
+      "description": "Stage loader dropped as image.png / thumbs.db",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'image.png' OR file:name = 'thumbs.db']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d6240c19-b71f-4568-915b-94a5290c3eaf",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--797414c7-9e20-424a-892b-e62073e9a5b4",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d96b0c24-0ef8-4d42-8e88-eb9ff01b1f0c",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "ranchserv.jpg path",
+      "description": "Signed driver written to Windows Temp with .jpg extension",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'ranchserv.jpg']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3a3b225f-f2b5-409d-8ab5-8417e929da24",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d96b0c24-0ef8-4d42-8e88-eb9ff01b1f0c",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d3904c61-8594-462a-a20b-3d651ec578d8",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "scvhost.exe path",
+      "description": "Copied image.dll under Common Files",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:name = 'scvhost.exe']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--796ef6c1-e5f9-4887-b739-b74e93fa973c",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d3904c61-8594-462a-a20b-3d651ec578d8",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0d829667-07fe-40a6-8d36-e6e226b97bee",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "C2 IPv4 8.218.106.149",
+      "description": "Final RAT C2 IP (TCP 7000)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '8.218.106.149']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--580760a7-99f0-4406-9174-7ad1ee36f8fa",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0d829667-07fe-40a6-8d36-e6e226b97bee",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3fd2652d-8c38-4fce-8219-b38054dc1b33",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "IP text fetch URL http://%s/ip.txt",
+      "description": "Final RAT fetches ip.txt",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://8.218.106.149/ip.txt']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--bcdd1450-15ac-4a23-9930-ee131b9de2a1",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3fd2652d-8c38-4fce-8219-b38054dc1b33",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--34c0c691-67cd-44e5-ae78-d123210e5b60",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "OSS bucket 2027mz.oss-cn-hangzhou.aliyuncs.com",
+      "description": "Config/payload OSS bucket",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = '2027mz.oss-cn-hangzhou.aliyuncs.com']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1a894beb-8987-45f9-a512-1d78274e8798",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--34c0c691-67cd-44e5-ae78-d123210e5b60",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d9272990-4eab-441f-ba76-fb6dc7aa1577",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "OSS bucket xi12gd.oss-cn-beijing.aliyuncs.com",
+      "description": "Config/payload OSS bucket",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'xi12gd.oss-cn-beijing.aliyuncs.com']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0187b141-4245-47a1-b5b8-5bb484243509",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d9272990-4eab-441f-ba76-fb6dc7aa1577",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5e54fde0-a7f6-4ad0-aeb7-ac8cf22fa565",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "URL https://2027mz.oss-cn-hangzhou.aliyuncs.com/tad",
+      "description": "Signed configuration slot",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://2027mz.oss-cn-hangzhou.aliyuncs.com/tad']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--09100d9c-5ef0-43b2-9f87-bbbee5bde765",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5e54fde0-a7f6-4ad0-aeb7-ac8cf22fa565",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5d21fcc6-eb8c-4bca-9e7b-62326cee4845",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "URL https://2027mz.oss-cn-hangzhou.aliyuncs.com/gp.dat",
+      "description": "Payload slot",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://2027mz.oss-cn-hangzhou.aliyuncs.com/gp.dat']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c519730b-9226-476a-95d6-ac8f1708be71",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5d21fcc6-eb8c-4bca-9e7b-62326cee4845",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d97ff268-737b-490f-b858-662ef7f96842",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "URL https://2027mz.oss-cn-hangzhou.aliyuncs.com/f.dat",
+      "description": "Config slot",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://2027mz.oss-cn-hangzhou.aliyuncs.com/f.dat']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8d53e762-df08-4d76-8e46-8f5251968978",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d97ff268-737b-490f-b858-662ef7f96842",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--867ae806-1aac-48a4-8f21-ee5789831c9b",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Registry Run key Tencent SecurityHealth",
+      "description": "Run value masquerading as security software",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[windows-registry-key:key = 'HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\Tencent SecurityHealth']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8a176605-5230-4d6a-8be5-e5d7cc74c6df",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--867ae806-1aac-48a4-8f21-ee5789831c9b",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--baf0f0e4-a19b-4d82-93a6-e6787757d9a1",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Registry Defender Exclusions Paths",
+      "description": "Defender exclusion path added by Task1",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[windows-registry-key:key = 'HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows Defender\\\\Exclusions\\\\Paths']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3f1bfaaa-611a-442f-a726-494784f64aac",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--baf0f0e4-a19b-4d82-93a6-e6787757d9a1",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5c4cde7d-808a-434c-962f-b5ff9ea03b69",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Registry key HKCU Software Micrkusite",
+      "description": "Session state key (dint/assion/ftime/ehost/ehost1/ehost2)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[windows-registry-key:key = 'HKCU\\\\Software\\\\Micrkusite']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1c137419-3aba-42a9-b33c-b8f09d39ec67",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5c4cde7d-808a-434c-962f-b5ff9ea03b69",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d143207a-95a0-4090-a905-3fc81e966509",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Registry key SOFTWARE JDBCC",
+      "description": "Shellcode string",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[windows-registry-key:key = 'SOFTWARE\\\\JDBCC']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--305f5b4d-bc9e-43c0-851b-2d857a6ccae9",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d143207a-95a0-4090-a905-3fc81e966509",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--599a6060-3294-43bb-8768-0b6ad8b64462",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Mutex Global MyApp_ElevatedMutex",
+      "description": "Elevated mutex",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[mutex:name = 'Global\\\\MyApp_ElevatedMutex']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9b2ba533-faed-4b82-8e25-3a453dabcae2",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--599a6060-3294-43bb-8768-0b6ad8b64462",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--664d1e34-12e9-4338-86e4-1465fad92b5c",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Mutex Global MyApp_ElevatedReady",
+      "description": "Elevated mutex",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[mutex:name = 'Global\\\\MyApp_ElevatedReady']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2c789849-1e1a-4eda-8458-b5016d823e3b",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--664d1e34-12e9-4338-86e4-1465fad92b5c",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9f955255-0ceb-486f-8a6b-4d87821d95fe",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Scheduled task Task1",
+      "description": "One-shot SYSTEM task adding Defender exclusion",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[process:name = 'schtasks.exe' AND process:command_line MATCHES 'Task1']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--75a96dd0-17dc-4810-bd95-8d2910780035",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9f955255-0ceb-486f-8a6b-4d87821d95fe",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8c71b121-38e8-4301-9e0f-8660cb434735",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Scheduled task MicrosoftEdgeUpdateTask*",
+      "description": "Edge update update task persistence",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[process:name = 'schtasks.exe' AND process:command_line MATCHES 'MicrosoftEdgeUpdateTask']",
+      "pattern_type": "stix",
+      "pattern_version": "1.1",
+      "valid_from": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2269d35f-74fb-4163-8da7-0c88051d4554",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8c71b121-38e8-4301-9e0f-8660cb434735",
+      "target_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a2d44a77-f0f2-46cb-a015-ca78bae5080d",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "DLL Side-Loading",
+      "description": "XPSPLOG.dll side-loaded by host exe",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1574.002",
+          "url": "https://attack.mitre.org/techniques/T1574/002/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9252c72f-7203-4e96-b4c8-59d30f279762",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--a2d44a77-f0f2-46cb-a015-ca78bae5080d"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5e8322ca-a4f4-4a05-a65d-64a29232d04a",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Registry Run Keys / Startup Folder",
+      "description": "Run key masquerading as security software",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1547.001",
+          "url": "https://attack.mitre.org/techniques/T1547/001/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f9a47fd4-117e-4656-984d-4a7fc7fb9415",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--5e8322ca-a4f4-4a05-a65d-64a29232d04a"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--90ee0a4e-89d8-436c-99c4-9391aae0d8e8",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Scheduled Task",
+      "description": "Task1 and MicrosoftEdgeUpdateTask*",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1053.005",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8d1311ea-0a5c-46b1-bbae-91275152beef",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--90ee0a4e-89d8-436c-99c4-9391aae0d8e8"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--50540c36-267b-43ad-8cec-6266debac228",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Windows Service",
+      "description": "TCLService kernel driver service",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1543.003",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "persistence"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e48508bf-9dd0-453f-9c11-c2dba8531296",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--50540c36-267b-43ad-8cec-6266debac228"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c0989750-ae4a-437b-9499-93d0d383d475",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Exploitation for Privilege Escalation",
+      "description": "TrueSight BYOVD IOCTL 0x22E044",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1068",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "privilege-escalation"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--416495d3-a461-4c2f-9523-1c5e2e416f75",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--c0989750-ae4a-437b-9499-93d0d383d475"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5c60fa38-92c1-4105-84d1-b2e2eb6676db",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Disable or Modify Tools",
+      "description": "Task1 adds Defender exclusion",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1562.001",
+          "url": "https://attack.mitre.org/techniques/T1562/001/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--166c95a9-74fe-4183-8688-11d6b9a5839a",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--5c60fa38-92c1-4105-84d1-b2e2eb6676db"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d3038bfa-8da5-4635-85aa-3d4935879740",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Obfuscated Files or Information",
+      "description": "image tail rolling XOR, f.dat chained XOR",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6512681e-ca9d-48c2-a737-072553eee6aa",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--d3038bfa-8da5-4635-85aa-3d4935879740"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--bb254875-8eeb-4a4b-b184-a2347712ffb5",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Deobfuscate/Decode Files or Information",
+      "description": "XOR/RC4 decoding stages",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1140",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "defense-evasion"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b532cf05-38ef-4ec5-b17a-8d285d5841dd",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--bb254875-8eeb-4a4b-b184-a2347712ffb5"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--e166418a-c6cf-4635-b84e-bf25dabd9a29",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Web Protocols",
+      "description": "HTTP OSS fetches, final RAT TCP frames",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1071.001",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8d11210e-9945-4d31-8666-fc68bd550546",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--e166418a-c6cf-4635-b84e-bf25dabd9a29"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--07815b1a-2144-4820-ad2b-cd47a05f1b1d",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Ingress Tool Transfer",
+      "description": "OSS /tad, /gp.dat, /f.dat fetches",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1105",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "command-and-control"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--22e231ca-c3d9-4edf-b39c-9529ca80f565",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--07815b1a-2144-4820-ad2b-cd47a05f1b1d"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--94d1c5a0-c174-4916-b0cc-514339ae0713",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Windows Command Shell",
+      "description": "schtasks / cmd.exe",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059.003",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--49f6edad-ecc8-4fdf-8bc1-63d39a3c5883",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--94d1c5a0-c174-4916-b0cc-514339ae0713"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3672a3f0-6242-4e00-bb19-1ceb1b94fffc",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "name": "Malicious File",
+      "description": "User executes lure",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1204.002",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        }
+      ],
+      "kill_chain_phases": [
+        {
+          "kill_chain_name": "mitre-attack",
+          "phase_name": "execution"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dc37c273-57c0-49dc-aa40-0b21ee48b886",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--75fb37a4-4cc3-4ccc-9b51-999b2c88299a",
+      "relationship_type": "uses",
+      "source_ref": "malware--84980b78-b3b3-4268-857f-cff786c08bd6",
+      "target_ref": "attack-pattern--3672a3f0-6242-4e00-bb19-1ceb1b94fffc"
+    }
+  ]
+}
